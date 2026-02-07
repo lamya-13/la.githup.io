@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Abdullah</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* خلفية القلوب المتساقطة */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 15px;
+            user-select: none;
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* باتمان بكسل */
+        .batman-pixel {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            z-index: 2;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #eee;
+            z-index: 2;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            z-index: 2;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .yes-btn { background-color: #ff4d6d; color: white; }
+        .no-btn { background-color: #444; color: white; position: relative; }
+
+        /* النافذة المنبثقة للقصيدة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.8);
+            width: 85%;
+            max-width: 450px;
+            z-index: 10;
+            border: 5px solid #ff4d6d;
+        }
+
+        .modal p { 
+            line-height: 2; 
+            font-size: 1.1rem; 
+            white-space: pre-line; 
+            margin: 0;
+            color: #222;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="batman-pixel">
+        <svg viewBox="0 0 40 40">
+            <rect x="10" y="5" width="20" height="25" fill="#222"/> 
+            <rect x="10" y="2" width="5" height="8" fill="#222"/> 
+            <rect x="25" y="2" width="5" height="8" fill="#222"/> 
+            <rect x="13" y="12" width="14" height="8" fill="#ffdbac"/> 
+            <rect x="15" y="14" width="3" height="2" fill="white"/> 
+            <rect x="22" y="14" width="3" height="2" fill="white"/> 
+            <rect x="17" y="22" width="6" height="3" fill="yellow"/> 
+            <path d="M10 25 L30 25 L35 35 L30 32 L25 35 L20 32 L15 35 L10 32 L5 35 Z" fill="#111"/> 
+        </svg>
+    </div>
+
+    <h1>HAPPY BIRTHDAY ABDULLAH ❤️</h1>
+    <div class="question">هل تحبني أو لا؟</div>
+
+    <div class="buttons">
+        <button class="yes-btn" onclick="showMessage()">أحبك</button>
+        <button class="no-btn" id="noBtn" onmouseover="moveButton()">لا</button>
+    </div>
+
+    <div id="myModal" class="modal" onclick="closeModal()">
+        <p>
+            فيك المراجل مالها حدود وقياس
+            وأعدها لكن ما أحصي عددها
+            
+            قوي بأس وطيب رأس وفخر ساس
+            تجمعت بك يوم غيرك فقدها
+            
+            منك الكرم في حزة الضيق نوماس
+            يمناك تعطي ما درت عن جحدها
+            
+            لو بمدحك بالقول ما أوفيك يا ساس
+            يا اللي عيونك ما يغيب سهدها
+            
+            أحبك باتماني ❤️
+        </p>
+    </div>
+
+    <script>
+        // كود إنشاء القلوب الصغيرة بدلاً من النقاط
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 10 + 10 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // حركة زر "لا"
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            btn.innerHTML = "الا تحبني غصب 😤";
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // إظهار القصيدة
+        function showMessage() {
+            document.getElementById('myModal').style.display = 'block';
+        }
+
+        // إغلاق القصيدة
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
